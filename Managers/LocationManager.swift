@@ -25,12 +25,12 @@ class LocationManager: NSObject, CLLocationManagerDelegate, ObservableObject {
         manager.requestLocation()
     }
     
-    func LocationManager(_ mananger: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    func locationManager(_ mananger: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         location = locations.first?.coordinate
         isLoading = false
     }
     
-    func LocationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
        
         print("Error getting location", error)
         isLoading = false
